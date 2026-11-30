@@ -28,29 +28,6 @@ def vignette(w, h, strength=0.75):
     return np.clip(1 - d * strength, 0, 1)
 
 
-def ribs(w, h, angle=-28, seed=1):
-    """Schwarze Gummiprofile, diagonal – Motiv des Hero-Screendesigns."""
-    rng = np.random.default_rng(seed)
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
-    a = math.radians(angle)
-    u = x * math.sin(a) + y * math.cos(a)
-    # unregelmäßige Profilbreiten
-    edges = np.cumsum(rng.uniform(26, 120, 200)) - 400
-    idx = np.searchsorted(edges, u)
-    idx = np.clip(idx, 1, len(edges) - 1)
-    lo, hi = edges[idx - 1], edges[idx]
-    t = (u - lo) / (hi - lo)
-    shape = np.clip(np.sin(np.clip(t, 0, 1) * math.pi), 0, 1) ** 1.6
-    spec = np.exp(-((t - .32) ** 2) / .004) * .9
-    tone = rng.uniform(.25, 1, len(edges))[idx]
-    lum = (shape * .28 + spec * .55) * tone
-    lum *= vignette(w, h, .9) * .9 + .1
-    lum += rng.normal(0, .012, lum.shape)
-    v = np.clip(lum * 255, 0, 255).astype(np.uint8)
-    rgb = np.stack([v * 1.0, v * .97, v * .95], -1).clip(0, 255).astype(np.uint8)
-    return Image.fromarray(rgb)
-
-
 def canvas(w, h, ss=2):
     return Image.new("RGB", (w * ss, h * ss), (0, 0, 0)), ss
 
@@ -181,10 +158,7 @@ def swoosh(w, h, seed=3):
     return Image.merge("RGB", [img, img, img])
 
 
-# Hero (16:9) + og:image
-hero = ribs(1920, 1080)
-save(hero, "gtg-gummiprofile-hero")
-hero.convert("RGB").resize((1200, 630)).save(OUT / "gtg-gummiprofile-hero-og.jpg", quality=82)
+# Hero: Key Visual vom Kunden (img/gtg-hero-automotive-glazing.webp, Logo-Bereich geschwärzt)
 
 # Geschäftsbereich-Kacheln: finale Renderings vom Kunden (nicht mehr generiert)
 
