@@ -119,11 +119,10 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
 .contact .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 110px); align-items: start; }
 .contact .ctas { justify-content: flex-start; }
 .contact .ctas a { color: var(--ink); }
-.cbox { border-top: 1px solid var(--line); }
-.cbox > * { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.cbox small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-.cbox a:hover span { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.cbox .firm { font-weight: 600; }
+.contact .wrap { align-items: center; }
+.site-photo { margin: 0; overflow: hidden; background: var(--black); }
+.site-photo img { width: 100%; aspect-ratio: 16 / 10.2; object-fit: cover; transition: transform 1.4s var(--ease); }
+.site-photo:hover img { transform: scale(1.03); }
 
 /* Footer */
 .site-footer { background: var(--yellow); color: var(--black); }
@@ -181,7 +180,6 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
   .hero .wrap { padding-block: 100px 80px; }
   .hero h1 { font-size: 5.3vw; white-space: nowrap; }
   .tagline { font-size: clamp(10.5px, 3.4vw, 14px); }
-  .cbox > * { grid-template-columns: 1fr; gap: 2px; }
   .faq-list .a { padding-right: 0; }
   .legal { padding-top: 120px; }
 }

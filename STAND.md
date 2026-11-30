@@ -5,7 +5,7 @@
 - `imprint.html`, `privacy.html` – Impressum und Datenschutzerklärung (englisch, `noindex`)
 - `gtg.css`, `gtg.js` – gemeinsames Styling und Skript (Header, Einblendungen, FAQ)
 - `fonts/` – Figtree lokal eingebunden (keine Verbindung zu Google Fonts → keine Drittanbieter, keine Cookies)
-- `img/` – Hero-Key-Visual (Auto + Fassade, Logo-Bereich geschwärzt – Logo und Tagline liegen als SVG/Text darüber), drei Geschäftsbereich-Kacheln, FAQ-Hintergrund, og:image (Key Visual mit Logo), Favicon
+- `img/` – Luftbild Standort Gundelfingen (Kontakt-Section), Hero-Key-Visual (Auto + Fassade, Logo-Bereich geschwärzt – Logo und Tagline liegen als SVG/Text darüber), drei Geschäftsbereich-Kacheln, FAQ-Hintergrund, og:image (Key Visual mit Logo), Favicon
 - `partials/` – SVG-Logo und Footer, werden per Build in alle Seiten eingesetzt
 - `standalone/` – alle drei Seiten als Einzeldateien mit eingebettetem CSS, JS, Schrift und Bildern
 - `tools/build.py` – nach jeder Änderung ausführen: `python3 tools/build.py`
