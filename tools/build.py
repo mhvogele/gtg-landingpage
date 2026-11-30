@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "automotive.html"]
+PAGES = ["index.html", "imprint.html", "privacy.html"]
 PARTS = {"SPRITE": "partials/sprite.html", "FOOTER": "partials/footer.html"}
 
 
@@ -27,12 +27,14 @@ def inject(html):
 
 def data_uri(rel):
     p = ROOT / rel
-    mime = mimetypes.guess_type(p.name)[0] or ("image/webp" if p.suffix == ".webp" else "application/octet-stream")
+    mime = {".webp": "image/webp", ".woff2": "font/woff2"}.get(p.suffix) or mimetypes.guess_type(p.name)[0] or "application/octet-stream"
     return f"data:{mime};base64," + base64.b64encode(p.read_bytes()).decode()
 
 
 def standalone(html):
     css = (ROOT / "gtg.css").read_text()
+    css = re.sub(r"url\((fonts/[^)]+)\)", lambda m: f"url({data_uri(m.group(1))})", css)
+    html = re.sub(r'<link rel="preload" href="fonts/[^>]*>\n?', "", html)
     js = (ROOT / "gtg.js").read_text()
     html = html.replace('<link rel="stylesheet" href="gtg.css">', f"<style>\n{css}\n</style>")
     html = html.replace('<script src="gtg.js" defer></script>', f"<script>\n{js}\n</script>")

@@ -1,2 +1,2 @@
 # gtg-landingpage
-Landingpage für GTG (gtg.eu) – Startseite + Unterseite Automotive. Technisch aufgebaut wie die eco-Landingpage: statisches HTML ohne Framework, kein Build-Tool nötig.
+Temporäre Website für GTG (gtg.eu): eine kompakte englische Seite (Hero mit Hinweis „Website under construction“, FAQ, Kontakt) plus Imprint und Privacy Policy. Statisches HTML ohne Framework, aufgebaut wie die eco-Landingpage.
