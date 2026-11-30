@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 OUT = Path(__file__).resolve().parent.parent / "img"
 OUT.mkdir(exist_ok=True)
-YEL = (239, 231, 14)
+YEL = (240, 230, 11)
 random.seed(7)
 
 

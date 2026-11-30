@@ -7,9 +7,10 @@
   src: url(fonts/figtree-latin.woff2) format("woff2");
 }
 :root {
-  --yellow: #efe70e;
+  --yellow: #f0e60b;
   --black: #000;
-  --ink: #111;
+  --ink: #202020;
+  --grey: #202020;
   --white: #fff;
   --line: rgba(0, 0, 0, .16);
   --line-dark: rgba(255, 255, 255, .22);
@@ -34,7 +35,7 @@ address { font-style: normal; }
 
 /* Typography */
 .label { display: inline-block; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; padding: 0 14px 3px 0; border-bottom: 1px solid rgba(0, 0, 0, .35); margin-bottom: 22px; }
-.label.y { color: var(--yellow); border-color: rgba(239, 231, 14, .6); }
+.label.y { color: var(--yellow); border-color: rgba(240, 230, 11, .6); }
 h1 { font-size: clamp(32px, 3.1vw, 46px); font-weight: 400; line-height: 1.17; }
 h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
 .txt { max-width: 450px; margin-top: 22px; }
@@ -49,7 +50,7 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
 .legal-page .site-header { background: var(--black); }
 .site-header .bar { max-width: var(--max); margin: 0 auto; padding: 22px var(--gutter); display: flex; align-items: center; justify-content: space-between; }
 .logo { display: block; color: var(--yellow); line-height: 0; }
-.logo svg { width: 58px; height: auto; }
+.logo svg { width: 92px; height: auto; }
 .back { font-size: 13.5px; font-weight: 500; text-decoration: none; }
 .back:hover { color: var(--yellow); }
 
@@ -109,13 +110,13 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
 .site-footer { background: var(--yellow); color: var(--black); }
 .f-top { display: grid; grid-template-columns: auto 1fr auto; gap: 30px clamp(26px, 4vw, 60px); padding-block: 52px 44px; align-items: start; }
 .f-logo { display: flex; align-items: flex-start; gap: clamp(26px, 4vw, 56px); color: var(--black); }
-.f-logo svg { width: 120px; height: auto; }
-.f-logo::after { content: ""; width: 1px; height: 34px; background: var(--black); }
+.f-logo svg { width: 170px; height: auto; }
+.f-logo::after { content: ""; width: 1px; height: 52px; background: var(--black); }
 .f-claim { font-size: 13px; line-height: 1.5; max-width: 300px; }
 .f-contact { font-size: 11.5px; line-height: 1.6; text-align: right; }
 .f-contact strong { display: block; letter-spacing: .06em; margin-bottom: 4px; }
 .f-contact a { text-decoration: none; border-bottom: 1px solid currentColor; }
-.f-legal { background: var(--black); color: var(--white); font-size: 11px; letter-spacing: .04em; }
+.f-legal { background: var(--grey); color: var(--white); font-size: 11px; letter-spacing: .04em; }
 .f-legal .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 16px; flex-wrap: wrap; }
 .f-legal nav { display: flex; gap: 0 32px; }
 .f-legal nav a { text-transform: uppercase; text-decoration: none; }
@@ -149,6 +150,8 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
   .f-contact { text-align: left; }
 }
 @media (max-width: 760px) {
+  .logo svg { width: 76px; }
+  .f-logo svg { width: 140px; }
   .hero { min-height: max(600px, 92svh); align-items: flex-end; }
   .hero .wrap { padding-block: 110px 70px; }
   .cbox > * { grid-template-columns: 1fr; gap: 2px; }
