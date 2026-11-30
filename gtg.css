@@ -61,7 +61,7 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
 .hero .wrap { position: relative; z-index: 2; width: 100%; padding-block: 120px 110px; }
 .kicker { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
 .tagline { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-dark); margin-top: 22px; }
-.notice { margin-top: 44px; max-width: 470px; padding-left: 18px; border-left: 2px solid var(--yellow); }
+.notice { margin-top: 44px; max-width: 860px; padding-left: 18px; border-left: 2px solid var(--yellow); }
 .notice strong { display: inline-flex; align-items: center; gap: 10px; color: var(--yellow); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .notice strong::before { content: ""; width: 8px; height: 8px; background: var(--yellow); animation: blink 1.6s ease-in-out infinite; }
 .notice p { margin-top: 10px; color: rgba(255, 255, 255, .88); }
@@ -71,6 +71,20 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
 @keyframes drift { from { transform: scale(1.08); } to { transform: none; } }
 @keyframes grow { from { transform: scaleX(0); } }
 @keyframes blink { 50% { opacity: .25; } }
+
+/* What we do */
+.head-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; align-items: end; margin-bottom: 40px; }
+.head-split .intro { justify-self: end; max-width: 430px; padding-bottom: 6px; }
+.units { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.unit { position: relative; aspect-ratio: 1; background: var(--black); color: var(--white); overflow: hidden; }
+.unit img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.unit::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.88), rgba(0,0,0,0) 55%); }
+.unit:hover img { transform: scale(1.04); }
+.unit .cap { position: absolute; left: 7%; right: 7%; bottom: 7%; z-index: 2; }
+.unit h3 { color: var(--yellow); font-size: clamp(17px, 1.5vw, 22px); font-weight: 600; letter-spacing: .02em; text-transform: uppercase; line-height: 1.2; }
+.unit p { margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, .8); max-width: 320px; }
+.js .units .reveal:nth-child(2) { transition-delay: .12s; }
+.js .units .reveal:nth-child(3) { transition-delay: .24s; }
 
 /* FAQ */
 .sec { padding-block: var(--sec); position: relative; }
@@ -145,11 +159,15 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
 
 /* Responsive */
 @media (max-width: 1080px) {
+  .head-split { grid-template-columns: 1fr; }
+  .head-split .intro { justify-self: start; }
   .faq-grid, .contact .wrap { grid-template-columns: 1fr; gap: 34px; }
   .f-top { grid-template-columns: 1fr; }
   .f-contact { text-align: left; }
 }
 @media (max-width: 760px) {
+  .units { grid-template-columns: 1fr; gap: 8px; }
+  .unit { aspect-ratio: 4 / 3; }
   .logo svg { width: 76px; }
   .f-logo svg { width: 140px; }
   .hero { min-height: max(600px, 92svh); align-items: flex-end; }
