@@ -138,15 +138,17 @@ h2 { font-size: clamp(27px, 2.5vw, 37px); font-weight: 400; line-height: 1.18; }
 .site-photo:hover img { transform: scale(1.03); }
 
 /* Footer */
-.site-footer { background: var(--yellow); color: var(--black); }
+.site-footer { background: var(--black); color: rgba(255, 255, 255, .78); }
 .f-top { display: grid; grid-template-columns: auto 1fr auto; gap: 30px clamp(26px, 4vw, 60px); padding-block: 52px 44px; align-items: start; }
-.f-logo { display: flex; align-items: flex-start; gap: clamp(26px, 4vw, 56px); color: var(--black); }
+.f-logo { display: flex; align-items: flex-start; gap: clamp(26px, 4vw, 56px); color: var(--yellow); }
 .f-logo svg { width: 170px; height: auto; }
-.f-logo::after { content: ""; width: 1px; height: 52px; background: var(--black); }
+.f-logo::after { content: ""; width: 1px; height: 52px; background: rgba(255, 255, 255, .35); }
 .f-claim { font-size: 13px; line-height: 1.5; max-width: 300px; }
+.f-claim strong, .f-contact strong { color: var(--white); }
 .f-contact { font-size: 11.5px; line-height: 1.6; text-align: right; }
 .f-contact strong { display: block; letter-spacing: .06em; margin-bottom: 4px; }
-.f-contact a { display: inline-block; padding: 3px 0 1px; text-decoration: none; border-bottom: 1px solid currentColor; }
+.f-contact a { display: inline-block; padding: 3px 0 1px; text-decoration: none; border-bottom: 1px solid currentColor; transition: color .25s; }
+.f-contact a:hover { color: var(--yellow); }
 .f-legal { background: var(--grey); color: var(--white); font-size: 11px; letter-spacing: .04em; }
 .f-legal .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 16px; flex-wrap: wrap; }
 .f-legal nav { display: flex; gap: 0 32px; }
