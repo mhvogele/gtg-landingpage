@@ -1,0 +1,6 @@
+# GTG – www.gtg.eu
+# Search engines and AI crawlers are welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.gtg.eu/sitemap.xml

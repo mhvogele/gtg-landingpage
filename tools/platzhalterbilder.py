@@ -1,4 +1,4 @@
-"""Erzeugt die vorläufigen Bildmotive für die GTG-Landingpage.
+"""Erzeugt den generierten FAQ-Hintergrund (Master in img/master/).
 
 Finale Motive ersetzen diese Dateien 1:1 (gleicher Dateiname,
 gleiches Seitenverhältnis). Aufruf: python3 tools/platzhalterbilder.py
@@ -163,4 +163,4 @@ def swoosh(w, h, seed=3):
 # Geschäftsbereich-Kacheln: finale Renderings vom Kunden (nicht mehr generiert)
 
 # FAQ-Hintergrund
-save(swoosh(1920, 900), "gtg-dichtungsprofil-schwung", q=70)
+swoosh(1920, 900).save(OUT / "master" / "gtg-dichtungsprofil-schwung.png")  # danach tools/bildgroessen.py

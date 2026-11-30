@@ -1,19 +1,26 @@
 # GTG – temporäre Website · Arbeitsstand 30.11.2026
 
 ## Dateien
-- `index.html` – Startseite: Hero („Website under construction“), What we do (3 Geschäftsbereiche, ohne Links), FAQ, Kontakt, Footer
+- `index.html` – Startseite: Hero (Key Visual, „Website under construction“), What we do, FAQ, Kontakt, Footer; seitliche Schnellkontakte (Kontakt, Telefon, E-Mail)
 - `imprint.html`, `privacy.html` – Impressum und Datenschutzerklärung (englisch, `noindex`)
-- `gtg.css`, `gtg.js` – gemeinsames Styling und Skript (Header, Einblendungen, FAQ)
-- `fonts/` – Figtree lokal eingebunden (keine Verbindung zu Google Fonts → keine Drittanbieter, keine Cookies)
-- `img/` – Luftbild Standort Gundelfingen (Kontakt-Section), Hero-Key-Visual (Auto + Fassade, Logo-Bereich geschwärzt – Logo und Tagline liegen als SVG/Text darüber), drei Geschäftsbereich-Kacheln, FAQ-Hintergrund, og:image (Key Visual mit Logo), Favicon
-- `partials/` – SVG-Logo und Footer, werden per Build in alle Seiten eingesetzt
-- `standalone/` – alle drei Seiten als Einzeldateien mit eingebettetem CSS, JS, Schrift und Bildern
+- `gtg.css` – Quell-Stylesheet; wird per Build minifiziert **inline** in alle Seiten geschrieben
+- `gtg.js` – Header, Einblendungen, FAQ
+- `fonts/` – Figtree lokal (keine Google-Fonts-Verbindung, keine Cookies)
+- `img/` – responsive Bildvarianten (`-<breite>.webp`), og:image, Favicon, Apple-Touch-Icon, Logo-PNG
+- `img/master/` – Masterbilder (nicht hochladen) → `python3 tools/bildgroessen.py` erzeugt die Varianten
+- `partials/` – SVG-Sprite (Logo, Icons) und Footer
+- `robots.txt`, `sitemap.xml`, `llms.txt` – Suchmaschinen und KI-Crawler
+- `.htaccess` – HTTPS, Komprimierung, Caching, Sicherheits-Header (Apache)
+- `standalone/` – alle Seiten als Einzeldateien zum Versenden/Präsentieren
 - `tools/build.py` – nach jeder Änderung ausführen: `python3 tools/build.py`
-- `tools/platzhalterbilder.py` – erzeugt Hero-Motiv und FAQ-Hintergrund neu
-- `tools/gtg-logo-symbol.svg` – GTG-Logo als Vektor (aus der Logokonzeption)
 
 ## Live stellen
-Hochladen: `index.html`, `imprint.html`, `privacy.html`, `gtg.css`, `gtg.js`, `fonts/`, `img/`.
+Hochladen: `index.html`, `imprint.html`, `privacy.html`, `gtg.js`, `fonts/`, `img/` (ohne `img/master/`), `robots.txt`, `sitemap.xml`, `llms.txt`, `.htaccess`.
+
+## Qualität (Lighthouse, 30.11.2026, lokal)
+Startseite mobil + Desktop: Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100 (LCP mobil 1,5 s, CLS 0).
+Responsive geprüft 320–1920 px: kein horizontales Scrollen, keine Konsolenfehler.
+Offen nur serverseitig: Komprimierung und Cache-Header → `.htaccess` (bei nginx sinngemäß).
 
 ## Design
 Nach GTG-Screendesign: Figtree, max. 1440 px Inhaltsbreite. Kein Menü, nur das Logo im Header (92 px, Handy 76 px; Footer 170 px).
