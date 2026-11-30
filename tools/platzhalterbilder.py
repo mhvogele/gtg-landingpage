@@ -186,10 +186,7 @@ hero = ribs(1920, 1080)
 save(hero, "gtg-gummiprofile-hero")
 hero.convert("RGB").resize((1200, 630)).save(OUT / "gtg-gummiprofile-hero-og.jpg", quality=82)
 
-# Geschäftsbereich-Kacheln (1:1)
-save(vehicle(900, 900, accent=False), "gtg-automotive-gummiloesungen")
-save(facade(900, 900), "gtg-glazing-fenster-fassaden-dichtungen")
-save(plexus(900, 900), "gtg-industrial-komponenten")
+# Geschäftsbereich-Kacheln: finale Renderings vom Kunden (nicht mehr generiert)
 
 # FAQ-Hintergrund
 save(swoosh(1920, 900), "gtg-dichtungsprofil-schwung", q=70)
